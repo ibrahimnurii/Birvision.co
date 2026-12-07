@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BirVision — Retail Intelligence, in Focus",
-  description: "Turn every camera into a clearer view of your business. Real-time retail analytics, customer flow intelligence and smart security by BirVision.",
+  title: "BirVision — Biznesinizə daha aydın baxış",
+  description: "BirVision kamera görüntülərini biznes üçün faydalı analitikaya çevirir. Müştəri axını, davranış analitikası, risk aşkarlanması və filial hesabatları.",
   metadataBase: new URL("https://birvision.co"),
-  openGraph: { title: "BirVision — Retail Intelligence, in Focus", description: "See more. Understand better. Act smarter.", type: "website" },
+  openGraph: {
+    title: "BirVision — Biznesinizə daha aydın baxış",
+    description: "Görüntüdən anlayışa. BirVision ağıllı görüntü analitikası.",
+    type: "website",
+    locale: "az_AZ"
+  },
 };
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="az"><body>{children}</body></html>;
 }
