@@ -231,6 +231,31 @@ export default function Home() {
             repeat: -1,
           });
 
+          // Pointer-driven, restrained 3D product tilt (desktop/fine pointer only).
+          const heroProduct = rootRef.current?.querySelector(".hero-product") as HTMLElement | null;
+          let heroPointerMove: ((event: PointerEvent) => void) | undefined;
+          let heroPointerLeave: (() => void) | undefined;
+          if (heroProduct && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            heroPointerMove = (event: PointerEvent) => {
+              const bounds = heroProduct.getBoundingClientRect();
+              const px = (event.clientX - bounds.left) / bounds.width - 0.5;
+              const py = (event.clientY - bounds.top) / bounds.height - 0.5;
+              gsap.to(heroProduct, {
+                rotateY: px * 5.5,
+                rotateX: py * -4.5,
+                duration: 0.45,
+                ease: "power2.out",
+                transformPerspective: 1100,
+                overwrite: "auto",
+              });
+            };
+            heroPointerLeave = () => gsap.to(heroProduct, {
+              rotateX: 0, rotateY: 0, duration: 0.75, ease: "elastic.out(1, 0.65)", overwrite: "auto",
+            });
+            heroProduct.addEventListener("pointermove", heroPointerMove);
+            heroProduct.addEventListener("pointerleave", heroPointerLeave);
+          }
+
           gsap.utils.toArray<HTMLElement>(".gsap-reveal").forEach((element) => {
             gsap.fromTo(element,
               { y: 42, autoAlpha: 0 },
@@ -361,7 +386,15 @@ export default function Home() {
       ScrollTrigger.refresh();
       const refreshAfterLoad = () => ScrollTrigger.refresh();
       window.addEventListener("load", refreshAfterLoad);
-      return () => window.removeEventListener("load", refreshAfterLoad);
+      const heroProduct = rootRef.current?.querySelector(".hero-product") as HTMLElement | null;
+      const removeHeroPointer = () => {
+        if (heroProduct) {
+          heroProduct.removeEventListener("pointermove", heroPointerMove as EventListener);
+          heroProduct.removeEventListener("pointerleave", heroPointerLeave as EventListener);
+        }
+        window.removeEventListener("load", refreshAfterLoad);
+      };
+      return removeHeroPointer;
     };
 
     let removeLoadListener: (() => void) | undefined;
@@ -446,6 +479,8 @@ export default function Home() {
             <div><span className="hero-mini-label">MASA DOLULUĞU</span><b>78.4%</b></div>
             <div><span className="hero-mini-label">XİDMƏT MÜDDƏTİ</span><b>4.2 dəq</b></div>
           </div>
+          <div className="hero-float-tag hero-float-top"><span className="hero-float-mark"><ScanEye size={15} /></span><span><small>VISION SIGNAL</small><b>Zone active</b></span><i /></div>
+          <div className="hero-float-tag hero-float-bottom"><span className="hero-float-mark hero-float-orange"><ChartNoAxesCombined size={15} /></span><span><small>BUSINESS INSIGHT</small><b>+12.6% <em>sample</em></b></span></div>
           <span className="hero-product-index">BIRVISION / INSIGHTS / 001</span>
           <div className="hero-orbit" />
         </div>
@@ -543,7 +578,7 @@ export default function Home() {
             const Icon = service.icon;
             return <article className="service-item" key={service.title}>
               <span className="service-index">0{index + 1}</span>
-              <span className="service-symbol"><Icon size={21} strokeWidth={1.6} /></span>
+              <span className="service-symbol"><span className="icon-3d-shell"><Icon size={21} strokeWidth={1.65} /></span></span>
               <h3>{service.title}</h3>
               <p>{service.desc}</p>
               <ArrowUpRight className="service-open" size={18} />
