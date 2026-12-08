@@ -1,52 +1,598 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
-import {motion} from "framer-motion";
-import {ArrowDownRight,ArrowUpRight,ArrowRight,Menu,X,Users,ShieldCheck,ChartNoAxesCombined,Camera,Store,ScanEye,Building2,Utensils,Fuel,Activity,Eye,MoveUpRight,Play} from "lucide-react";
 
-const dashboardItems=[
-{n:"01",eyebrow:"RESTAURANT INTELLIGENCE",title:"Restoran monitorinqi",desc:"Müştəri axını, masa istifadəsi, xidmət keyfiyyəti və əməliyyatların real vaxt analitikası.",src:"/dashboards/restaurant-intelligence.jpg",alt:"BirVision restoran monitorinqi dashboard nümunəsi",accent:"violet",metrics:["Müştəri axını","Masa doluluğu","İlk xidmət"]},
-{n:"02",eyebrow:"OFFICE INTELLIGENCE",title:"Ofis monitorinqi",desc:"İşçi davranışları, zona aktivliyi və ofis təhlükəsizliyi üzrə real vaxt analitikası.",src:"/dashboards/office-intelligence.jpg",alt:"BirVision ofis monitorinqi dashboard nümunəsi",accent:"orange",metrics:["Aktiv işçi","İş vaxtına riayət","Davranış hadisəsi"]},
-{n:"03",eyebrow:"SOCAR · FUEL RETAIL HSE",title:"HSE & workforce monitoring",desc:"Yanacaq məntəqələrində təhlükəsizlik hadisələri, kameralar və heyət üzrə canlı monitorinq.",src:"/dashboards/fuel-retail-hse.jpg",alt:"BirVision SOCAR Fuel Retail HSE dashboard nümunəsi",accent:"green",metrics:["Aktiv xəbərdarlıqlar","Günün hadisələri","Qoşulu kameralar"]}
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Activity,
+  Building2, Camera, ChartNoAxesCombined, Check, ChevronRight, Eye,
+  Fuel, Menu, ScanEye, ShieldCheck, Store, Utensils, Users, X, Zap
+} from "lucide-react";
+
+const dashboards = [
+  {
+    id: "01",
+    eyebrow: "RESTAURANT INTELLIGENCE",
+    title: "Restoran monitorinqi",
+    description: "Müştəri axını, masa istifadəsi, xidmət keyfiyyəti və əməliyyatları vahid paneldə izləyin.",
+    image: "/dashboards/restaurant-intelligence.jpg",
+    alt: "BirVision restoran monitorinqi dashboard nümunəsi",
+    details: ["Ziyarətçi axını", "Masa doluluğu", "Xidmət müddəti"],
+  },
+  {
+    id: "02",
+    eyebrow: "OFFICE INTELLIGENCE",
+    title: "Ofis monitorinqi",
+    description: "İşçi davranışları, zonaların aktivliyi və ofis təhlükəsizliyi üzrə aydın göstəricilər əldə edin.",
+    image: "/dashboards/office-intelligence.jpg",
+    alt: "BirVision ofis monitorinqi dashboard nümunəsi",
+    details: ["Zona aktivliyi", "İş vaxtına riayət", "Davranış hadisələri"],
+  },
+  {
+    id: "03",
+    eyebrow: "SOCAR · FUEL RETAIL HSE",
+    title: "HSE və heyət monitorinqi",
+    description: "Yanacaq məntəqələrində təhlükəsizlik hadisələrini və kamera fəaliyyətini mərkəzləşdirilmiş şəkildə izləyin.",
+    image: "/dashboards/fuel-retail-hse.jpg",
+    alt: "BirVision SOCAR Fuel Retail HSE dashboard nümunəsi",
+    details: ["Təhlükəsizlik xəbərdarlıqları", "Hadisə tarixçəsi", "Kamera statusu"],
+  },
 ];
-const services=[
-{icon:Users,no:"01",title:"Müştəri axını",tag:"ZİYARƏTÇİ AXINI ANALİTİKASI",desc:"Giriş-çıxış sayımı, ziyarətçi sıxlığı və filiallar üzrə müqayisə.",points:["Giriş və çıxış analitikası","Pik saatların müəyyənləşdirilməsi","Ziyarətçi tendensiyaları"]},
-{icon:ScanEye,no:"02",title:"Davranış analitikası",tag:"MAĞAZA DAXİLİ ANALİTİKA",desc:"Məkan daxilində hərəkəti, zona üzrə aktivliyi və davranış nümunələrini anlayın.",points:["Müştəri hərəkət xəritəsi","Zona analitikası","Ziyarət müddəti"]},
-{icon:ShieldCheck,no:"03",title:"İtki və risklərin aşkarlanması",tag:"İTKİLƏRİN QARŞISININ ALINMASI",desc:"Riskli situasiyaları və şübhəli hadisələri vaxtında nəzərdən keçirin.",points:["Hadisə aşkarlanması","Real vaxt bildirişləri","Hadisə tarixçəsi"]},
-{icon:Activity,no:"04",title:"Heyət və xidmət",tag:"XİDMƏT PERFORMANSI",desc:"Xidmət proseslərinin gedişini və müştəri ilə qarşılıqlı əlaqəni ölçün.",points:["Xidmət zonaları","Yaxınlaşma tezliyi","Əməliyyat göstəriciləri"]},
-{icon:ChartNoAxesCombined,no:"05",title:"Analitika və hesabatlar",tag:"BİZNES ANALİTİKASI",desc:"Biznes göstəricilərini vahid analitika panelində müqayisə edin.",points:["Vahid dashboard","Filial hesabatları","Tarixi məlumatlar"]},
-{icon:Camera,no:"06",title:"Kamera inteqrasiyası",tag:"İNTEQRASİYA OLUNMUŞ İNFRASTRUKTUR",desc:"Mövcud IP kamera infrastrukturunu analitika sisteminə birləşdirin.",points:["IP kamera inteqrasiyası","Mərkəzi monitorinq","Kamera statusu"]}
+
+const processSteps = [
+  {
+    number: "01",
+    eyebrow: "MÖVCUD İNFRASTRUKTUR",
+    title: "Kameralar qoşulur",
+    copy: "İşlək IP kamera infrastrukturunuz analitika platformasına qoşulur. Mövcud müşahidə sisteminizdən başlanılır.",
+    points: ["IP kamera axınları", "Filial və zona bölgüsü", "Mərkəzləşdirilmiş bağlantı"],
+  },
+  {
+    number: "02",
+    eyebrow: "GÖRÜNTÜ ANALİTİKASI",
+    title: "Sistem görüntünü təhlil edir",
+    copy: "Video axınındakı insan, hərəkət və məkan aktivliyi biznes üçün faydalı siqnallara çevrilir.",
+    points: ["Obyekt və insan aşkarlanması", "Hərəkət və zona analizi", "Davamlı görüntü emalı"],
+  },
+  {
+    number: "03",
+    eyebrow: "HADİSƏ VƏ QAYDALAR",
+    title: "Vacib hadisələr seçilir",
+    copy: "Mühitə uyğun qaydalar əsasında diqqət tələb edən hadisələr ayrılır, tarixçəyə yazılır və xəbərdarlığa çevrilir.",
+    points: ["Riskli davranış siqnalları", "Təhlükəsizlik hadisələri", "Hadisə üzrə bildirişlər"],
+  },
+  {
+    number: "04",
+    eyebrow: "İDARƏETMƏ VƏ QƏRAR",
+    title: "Nəticələr vahid paneldə",
+    copy: "Komandanız filialları, göstəriciləri və hadisələri bir mərkəzdən izləyir, hesabatlarla qərar verir.",
+    points: ["Canlı analitika paneli", "Filiallar üzrə müqayisə", "Hesabat və hadisə tarixçəsi"],
+  },
 ];
-const sectors=[
-{icon:Store,title:"Retail & supermarketlər",desc:"Ziyarətçi axını, davranış analitikası və itkilərin azaldılması.",num:"01"},
-{icon:Building2,title:"Ticarət mərkəzləri",desc:"Ziyarətçi sıxlığı, məkan üzrə hərəkət və zonaların analitikası.",num:"02"},
-{icon:Utensils,title:"Restoran və kafelər",desc:"Müştəri axını, masa zonaları və xidmət keyfiyyəti.",num:"03"},
-{icon:Fuel,title:"Fuel retail & sənaye",desc:"Əməliyyat təhlükəsizliyi və hadisə monitorinqi.",num:"04"}
+
+const services = [
+  { icon: Users, title: "Müştəri axını", desc: "Giriş-çıxış sayımı, ziyarətçi sıxlığı və pik saatların təhlili." },
+  { icon: ScanEye, title: "Davranış analitikası", desc: "Məkan daxilində hərəkət, zona aktivliyi və ziyarət müddəti." },
+  { icon: ShieldCheck, title: "İtki və risklərin aşkarlanması", desc: "Şübhəli və diqqət tələb edən hadisələrin müəyyən edilməsi." },
+  { icon: Activity, title: "Heyət və xidmət analitikası", desc: "Xidmət zonalarının və əməliyyat proseslərinin monitorinqi." },
+  { icon: ChartNoAxesCombined, title: "Analitika və hesabatlar", desc: "Vahid paneldə göstəricilər, filial müqayisələri və hesabatlar." },
+  { icon: Camera, title: "Kamera inteqrasiyası", desc: "Mövcud IP kamera infrastrukturunun vahid sistemə qoşulması." },
 ];
-function Logo(){return <a className="brand" href="#top" aria-label="BirVision ana səhifə"><span className="brand-symbol"><i/><i/><i/><i/></span><span>birvision</span><small>by BIRLAB</small></a>}
-function Reveal({children,className="",delay=0}:{children:React.ReactNode;className?:string;delay?:number}){return <motion.div className={className} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-70px"}} transition={{duration:.78,delay,ease:[.22,1,.36,1]}}>{children}</motion.div>}
-function HeroVisual(){return <div className="hero-art" aria-label="BirVision real vaxt analitika paneli"><div className="hero-visual-header"><span className="hero-visual-brand"><span className="mini-brand-mark"><i/><i/><i/><i/></span> BIRVISION <small>INSIGHTS</small></span><span className="hero-live"><i/> CANLI SİSTEM</span></div><div className="hero-dashboard-stage"><div className="hero-dashboard-frame"><div className="hero-dashboard-caption"><span>RETAIL INTELLIGENCE</span><span>OVERVIEW / 01</span></div><img className="hero-dashboard-image" src="/dashboards/restaurant-intelligence.jpg" alt="BirVision restoran analitika dashboardu" loading="eager" decoding="async"/><div className="hero-dashboard-foot"><span>REAL-TIME BUSINESS DATA</span><span>birvision.co</span></div></div><div className="hero-float-card hero-float-top"><span className="float-label"><i/> CUSTOMER FLOW</span><strong>1,248</strong><small><b>↗ 12.6%</b> son 7 gün</small></div><div className="hero-float-card hero-float-bottom"><span className="float-label">TABLE OCCUPANCY</span><strong>78.4<em>%</em></strong><div className="float-meter"><i/></div></div><div className="hero-visual-orbit"/></div><div className="hero-visual-bottom"><span><i/> ANALİTİKA AKTİVDİR</span><span>01 — BUSINESS INTELLIGENCE</span></div></div>}
-export default function Home(){
-const [menu,setMenu]=useState(false);const [activeService,setActiveService]=useState(0);const showcase=useRef<HTMLElement>(null);const horizontal=useRef<HTMLDivElement>(null);
-useEffect(()=>{let ctx:any;let cancelled=false;(async()=>{const {gsap}=await import("gsap");const {ScrollTrigger}=await import("gsap/ScrollTrigger");if(cancelled)return;gsap.registerPlugin(ScrollTrigger);ctx=gsap.context(()=>{gsap.from(".hero-kicker,.hero-title-line,.hero-copy,.hero-actions,.hero-bottom",{y:26,opacity:0,stagger:.11,duration:1,ease:"power3.out",delay:.15});gsap.from(".hero-art",{opacity:0,scale:.9,rotate:5,duration:1.25,ease:"power3.out",delay:.3});gsap.from(".hero-dashboard-frame",{y:28,rotate:1.8,opacity:0,duration:1.05,ease:"power3.out",delay:.35});gsap.to(".hero-dashboard-image",{scale:1.045,ease:"none",scrollTrigger:{trigger:".hero-art",start:"top bottom",end:"bottom top",scrub:.7}});gsap.to(".hero-visual-orbit",{rotate:360,duration:55,ease:"none",repeat:-1});gsap.from(".hero-float-card",{y:22,opacity:0,stagger:.18,duration:.8,ease:"power3.out",delay:.55});gsap.to(".hero-float-top",{y:-8,duration:2.6,ease:"sine.inOut",yoyo:true,repeat:-1});gsap.to(".hero-float-bottom",{y:7,duration:3.1,ease:"sine.inOut",yoyo:true,repeat:-1});gsap.utils.toArray<HTMLElement>(".reveal-line").forEach(el=>gsap.from(el,{y:45,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",toggleActions:"play none none reverse"}}));gsap.utils.toArray<HTMLElement>(".service-row").forEach((el,i)=>gsap.from(el,{x:-25,opacity:0,duration:.65,delay:i*.035,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 90%",toggleActions:"play none none reverse"}}));gsap.from(".sector-tile",{y:40,opacity:0,stagger:.12,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".sector-grid",start:"top 82%",toggleActions:"play none none reverse"}});gsap.from(".step-item",{x:30,opacity:0,stagger:.15,duration:.75,ease:"power3.out",scrollTrigger:{trigger:".process-grid",start:"top 82%",toggleActions:"play none none reverse"}});if(horizontal.current){const track=horizontal.current;const cards=gsap.utils.toArray<HTMLElement>(".story-panel",track);if(window.matchMedia("(min-width: 900px)").matches){gsap.to(track,{x:()=>-window.innerWidth*(cards.length-1),ease:"none",scrollTrigger:{trigger:track,start:"top top",end:()=>"+="+(window.innerWidth*(cards.length-1)),pin:true,scrub:1.1,anticipatePin:1,invalidateOnRefresh:true}});}else{
-gsap.from(cards,{y:42,opacity:0,scale:.97,stagger:.14,duration:.85,ease:"power3.out",scrollTrigger:{trigger:track,start:"top 82%",toggleActions:"play none none reverse"}});
-cards.forEach((card,i)=>{
-const image=card.querySelector(".panel-image-wrap");
-const copy=card.querySelector(".panel-copy");
-const dashboard=card.querySelector(".panel-image-wrap img");
-if(image&&dashboard){gsap.fromTo(dashboard,{scale:1.075,yPercent:3},{scale:1,yPercent:-2,ease:"none",scrollTrigger:{trigger:card,start:"top bottom",end:"bottom top",scrub:.7}});gsap.fromTo(image,{y:22,rotate:i%2===0?1.5:-1.5},{y:-18,rotate:0,ease:"none",scrollTrigger:{trigger:card,start:"top bottom",end:"bottom top",scrub:.8}});}
-if(copy){gsap.fromTo(copy,{y:28,opacity:.55},{y:0,opacity:1,ease:"power2.out",scrollTrigger:{trigger:card,start:"top 82%",end:"top 48%",scrub:.65}});}
-});
-gsap.from(".story-head-flex .editorial-heading",{y:35,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".story-heading",start:"top 78%",toggleActions:"play none none reverse"}});
-gsap.to(".manifesto-glow",{yPercent:18,xPercent:-8,ease:"none",scrollTrigger:{trigger:".manifesto-section",start:"top bottom",end:"bottom top",scrub:1}});
-gsap.utils.toArray<HTMLElement>(".service-detail-visual").forEach(el=>{const orbit=el.querySelector(".visual-orbit");if(orbit)gsap.to(orbit,{rotate:18,ease:"none",scrollTrigger:{trigger:el,start:"top bottom",end:"bottom top",scrub:.8}});});
-}}},showcase.current||document.body);ScrollTrigger.refresh();})();return()=>{cancelled=true;ctx?.revert();};},[]);
-return <main id="top"><div className="scroll-progress"/><header className="site-header"><div className="nav-wrap"><Logo/><nav className={menu?"nav-links is-open":"nav-links"}><a href="#platform" onClick={()=>setMenu(false)}>Platforma</a><a href="#solutions" onClick={()=>setMenu(false)}>Həllər</a><a href="#industries" onClick={()=>setMenu(false)}>Sahələr</a><a href="#about" onClick={()=>setMenu(false)}>Haqqımızda</a><a className="nav-cta" href="#contact" onClick={()=>setMenu(false)}>Təqdimat istəyin <ArrowUpRight size={15}/></a></nav><button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Menyunu aç">{menu?<X/>:<Menu/>}</button></div></header>
-<section className="hero-section"><div className="hero-left"><div className="hero-kicker"><span className="live-dot"/> AĞILLI GÖRÜNTÜ ANALİTİKASI <span className="kicker-rule"/></div><h1 className="hero-title"><span className="hero-title-line">Görünən</span><span className="hero-title-line title-accent">daha çox.</span><span className="hero-title-line">Anlaşılan</span><span className="hero-title-line">daha dərin.</span></h1><p className="hero-copy">Mövcud kameralarınız biznesiniz haqqında daha çox danışa bilər. BirVision görüntüləri faydalı analitikaya çevirir — insanları anlamaq, məkanları qorumaq və daha ağıllı qərarlar vermək üçün.</p><div className="hero-actions"><a className="button-solid" href="#platform">Platformanı kəşf et <ArrowDownRight size={17}/></a><a className="button-text" href="#contact">Bizimlə danış <ArrowUpRight size={16}/></a></div><div className="hero-bottom"><span>AŞAĞI SÜRÜŞDÜRÜN <ArrowDownRight size={14}/></span><span>01 / COMPUTER VISION</span></div></div><HeroVisual/><div className="hero-edge-note">INTELLIGENCE IN EVERY FRAME</div></section>
-<section className="intro-section section-pad" id="platform"><div className="section-overline"><span>01 / PLATFORM</span><span>GÖRÜNTÜDƏN MƏLUMATA</span></div><div className="intro-layout"><Reveal><h2 className="editorial-heading">Kameralarınız<br/>sadəcə <em>izləməsin.</em></h2></Reveal><Reveal delay={.12}><div className="intro-text"><span className="tiny-label">BIRVISION ANALİTİKA</span><h3>Biznesinizin içində baş verənləri anlayın.</h3><p>BirVision kamera sistemlərini görüntü analitikası ilə birləşdirərək mağaza və əməliyyatlar haqqında aydın təsəvvür yaradır. Müştəri axınından risklərin aşkarlanmasına qədər — vacib göstəricilər vahid platformada.</p><a className="inline-link" href="#solutions">ANALİTİKA İMKANLARI <ArrowUpRight size={15}/></a></div></Reveal></div><div className="process-ribbon"><div><span>GÖRÜNTÜ</span><b>✳</b><span>ANALİTİKA</span><b>✳</b><span>QƏRAR</span><b>✳</b><span>NƏTİCƏ</span><b>✳</b></div><div aria-hidden="true"><span>GÖRÜNTÜ</span><b>✳</b><span>ANALİTİKA</span><b>✳</b><span>QƏRAR</span><b>✳</b><span>NƏTİCƏ</span><b>✳</b></div></div></section>
-<section className="platform-story" id="insights" ref={showcase}><div className="story-heading section-pad"><div className="section-overline"><span>02 / PLATFORMANIN İŞLƏYİŞİ</span><span>REAL VAXT ANALİTİKASI</span></div><div className="story-head-flex"><h2 className="editorial-heading">Bir platforma.<br/><em>Çox istiqamətli analitika.</em></h2><p>Üç fərqli əməliyyat mühiti. Bir ağıllı analitika platforması. Sürüşdürərək platformanın real analitika panellərinə baxın.</p></div></div><div className="story-track" ref={horizontal}>{dashboardItems.map((d,i)=><article className={"story-panel panel-"+d.accent} key={d.n}><div className="panel-copy"><span className="panel-number">{d.n} / 03</span><span className="panel-eyebrow">{d.eyebrow}</span><h3>{d.title}</h3><p>{d.desc}</p><div className="panel-chips">{d.metrics.map(m=><span key={m}>{m}</span>)}</div><span className="panel-foot"><i/> PLATFORMA GÖRÜNÜŞÜ <span>BirVision Insights</span></span></div><div className="panel-image-wrap"><div className="panel-image-top"><span><i/> ANALİTİKA PANELİ</span><span>01 — 03</span></div><img src={d.src} alt={d.alt} loading="lazy" decoding="async"/><div className="panel-image-bottom"><span>{d.eyebrow}</span><span>birvision.co</span></div></div><div className="panel-side-index">BIRVISION / {d.n}</div></article>)}</div><div className="story-mobile-hint"><ArrowRight size={14}/> Hər dashboard-a baxmaq üçün sürüşdür</div></section>
-<section className="solutions-section section-pad" id="solutions"><div className="section-overline"><span>03 / HƏLLƏR</span><span>PLATFORMANIN İMKANLARI</span></div><Reveal><div className="section-title-row"><h2 className="editorial-heading">Əməliyyatlarınıza<br/><em>aydınlıq gətirin.</em></h2><p>Biznesinizin suallarına cavab verən, bir-biri ilə əlaqəli görüntü analitikası həlləri.</p></div></Reveal><div className="solutions-layout"><div className="service-list">{services.map((s,i)=>{const Icon=s.icon;return <button className={activeService===i?"service-row active":"service-row"} key={s.no} onClick={()=>setActiveService(i)}><span className="service-num">{s.no}</span><span className="service-title">{s.title}</span><Icon className="service-icon" size={19}/><ArrowUpRight className="service-arrow" size={17}/></button>})}</div><motion.div className="service-detail" key={activeService} initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.45,ease:[.22,1,.36,1]}}><div className="service-detail-top"><span>{services[activeService].tag}</span><span>BirVision / {services[activeService].no}</span></div><div className="service-detail-visual"><div className="visual-orbit"><span/><span/><span/><b>{activeService===0?"FLOW":activeService===1?"ZONES":activeService===2?"ALERT":activeService===3?"SERVICE":activeService===4?"DATA":"CAMERA"}</b></div><div className="visual-coordinate">VISION SYSTEM<br/>ANALYTICS / ACTIVE</div><div className="visual-scanline"/></div><div className="service-detail-copy"><h3>{services[activeService].title}</h3><p>{services[activeService].desc}</p><ul>{services[activeService].points.map(p=><li key={p}><span>↗</span>{p}</li>)}</ul><a href="#contact" className="inline-link">BU HƏLL HAQQINDA DANIŞAQ <ArrowUpRight size={15}/></a></div></motion.div></div></section>
-<section className="manifesto-section"><div className="manifesto-top"><span>BİRVISION YANAŞMASI / 04</span><span>DAHA ÇOX GÖRÜN. DAHA DƏRİN ANLAYIN.</span></div><Reveal><h2>Sadəcə nə baş verdiyini yox.<br/><span>Niyə baş verdiyini</span> anlayın.</h2><div className="manifesto-bottom"><p>Dəyərli siqnallar çox vaxt göz önündə olur. BirVision onları görünən edir.</p><a href="#industries">BİRVISION YANAŞMASI <ArrowUpRight size={15}/></a></div></Reveal><div className="manifesto-glow"/></section>
-<section className="industries-section section-pad" id="industries"><div className="section-overline"><span>05 / SAHƏLƏR</span><span>REAL ƏMƏLİYYATLAR ÜÇÜN</span></div><Reveal><div className="section-title-row"><h2 className="editorial-heading">Fərqli məkanlar.<br/><em>Ortaq anlayış.</em></h2><p>Hər mühitin gündəlik əməliyyatlarına uyğun görüntü analitikası. Eyni texnologiya, fərqli biznes məqsədləri.</p></div></Reveal><div className="sector-grid">{sectors.map(s=>{const Icon=s.icon;return <article className="sector-tile" key={s.num}><div className="sector-top"><span>{s.num} / 04</span><Icon size={21}/></div><h3>{s.title}</h3><p>{s.desc}</p><a href="#contact" aria-label={s.title+" barədə əlaqə"}><ArrowUpRight size={16}/></a><div className="sector-hover-line"/></article>})}</div></section>
-<section className="process-section section-pad" id="about"><div className="section-overline"><span>06 / İŞ PRİNSİPİ</span><span>SADƏ VƏ AŞKAR</span></div><div className="process-grid"><Reveal><div className="process-intro"><span className="tiny-label">KAMERALARINIZDAN BAŞLAYIN</span><h2 className="editorial-heading">Mövcud<br/>infrastruktur.<br/><em>Daha ağıllı.</em></h2><p>Yeni sistem qurmağa deyil, mövcud kamera infrastrukturunuzdan daha çox dəyər əldə etməyə başlayın.</p><a className="button-solid" href="#contact">Layihəni müzakirə et <ArrowUpRight size={16}/></a></div></Reveal><div className="process-steps">{[{n:"01",title:"Qoşulun",desc:"Mövcud kamera sisteminizdən başlayın."},{n:"02",title:"Məlumat əldə edin",desc:"Görüntülər biznes üçün faydalı göstəricilərə çevrilsin."},{n:"03",title:"Qərar verin",desc:"Analitika və hesabatlarla prosesləri əsaslı idarə edin."}].map(s=><article className="step-item" key={s.n}><span>{s.n}</span><div><h3>{s.title}</h3><p>{s.desc}</p></div><ArrowUpRight size={17}/></article>)}</div></div></section>
-<section className="recognition-section section-pad"><div className="section-overline"><span>07 / TANINMA</span><span>İNNOVASİYA VƏ İNKİŞAF</span></div><Reveal><div className="recognition-heading"><h2 className="editorial-heading">Real problemlər.<br/><em>Real təsir.</em></h2><p>Biznes və sənaye mühitindəki real çətinliklərə texnoloji yanaşma.</p></div></Reveal><div className="recognition-list"><div><span>01</span><b>ABB Innovation</b><small>1-Cİ YER</small><ArrowUpRight size={16}/></div><div><span>02</span><b>Veysəloğlu SID</b><small>2-Cİ YER</small><ArrowUpRight size={16}/></div><div><span>03</span><b>SOCAR WIN</b><small>OPEN INNOVATION PROGRAM</small><ArrowUpRight size={16}/></div></div></section>
-<section className="contact-section" id="contact"><div className="contact-overline"><span>08 / ƏLAQƏ</span><span>GƏLƏCƏK ADDIMINIZ</span></div><div className="contact-content"><span className="tiny-label">BİZNESİNİZİ DAHA YAXŞI GÖRÜN</span><h2>Gəlin<br/><em>birlikdə baxaq.</em></h2><p>Məkanınız, ehtiyaclarınız və anlamaq istədiyiniz proseslər barədə bizə yazın. BirVision-un sizin üçün nələr edə biləcəyini müzakirə edək.</p><a className="contact-button" href="mailto:hello@birvision.co?subject=BirVision%20-%20T%C9%99qdimat">Bizimlə əlaqə <ArrowUpRight size={18}/></a></div><div className="contact-bottom"><Logo/><span>BAKI, AZƏRBAYCAN</span><a href="mailto:hello@birvision.co">HELLO@BIRVISION.CO <ArrowUpRight size={14}/></a></div></section><footer className="site-footer"><span>© 2026 BIRVISION. BÜTÜN HÜQUQLAR QORUNUR.</span><span>GÖRÜNTÜDƏN ANLAYIŞA.</span><a href="#top">YUXARI ↑</a></footer></main>}
+
+const industries = [
+  { icon: Store, title: "Pərakəndə satış", copy: "Ziyarətçi axını, mağaza davranışı və itkilərin azaldılması." },
+  { icon: Utensils, title: "Restoran və kafelər", copy: "Masa doluluğu, xidmət keyfiyyəti və qonaq axını." },
+  { icon: Building2, title: "Ofis və biznes mərkəzləri", copy: "İşçi aktivliyi, zona istifadəsi və təhlükəsizlik." },
+  { icon: Fuel, title: "Yanacaq və sənaye", copy: "Əməliyyat təhlükəsizliyi və hadisələrin izlənməsi." },
+];
+
+function Logo() {
+  return (
+    <a className="brand" href="#top" aria-label="BirVision ana səhifə">
+      <span className="brand-symbol"><i /><i /><i /><i /></span>
+      <span className="brand-name">birvision</span>
+      <small>by BIRLAB</small>
+    </a>
+  );
+}
+
+function WorkflowVisual({ active }: { active: number }) {
+  return (
+    <div className="workflow-visual">
+      <div className="workflow-visual-head">
+        <span><i className="status-dot" /> BIRVISION / İŞ AXINI</span>
+        <span>MƏRHƏLƏ {String(active + 1).padStart(2, "0")} / 04</span>
+      </div>
+      <div className="workflow-visual-body">
+        <div className={"workflow-layer camera-layer " + (active === 0 ? "is-active" : "")}>
+          <div className="camera-wall">
+            <div className="camera-tile camera-main">
+              <span className="camera-live"><i /> CANLI</span>
+              <div className="camera-scene">
+                <div className="scene-shelf" />
+                <div className="scene-person person-a" />
+                <div className="scene-person person-b" />
+                <div className="scene-floor" />
+              </div>
+              <small>KAMERA 01 · SATIŞ ZALI</small>
+            </div>
+            <div className="camera-tile camera-small">
+              <div className="mini-scene"><i /><i /></div>
+              <small>KAMERA 02</small>
+            </div>
+            <div className="camera-tile camera-small">
+              <div className="mini-scene mini-scene-two"><i /><i /></div>
+              <small>KAMERA 03</small>
+            </div>
+          </div>
+          <div className="workflow-data-chip"><Camera size={14} /> 3 kamera mənbəyi <b>Qoşulub</b></div>
+        </div>
+        <div className={"workflow-layer detection-layer " + (active === 1 ? "is-active" : "")}>
+          <div className="detection-preview">
+            <div className="detection-grid" />
+            <div className="detected-person detected-one"><span>İNSAN · AŞKARLANDI</span><i /></div>
+            <div className="detected-person detected-two"><span>HƏRƏKƏT · İZLƏNİR</span><i /></div>
+            <div className="detection-crosshair">+</div>
+            <div className="detection-corner corner-a" /><div className="detection-corner corner-b" />
+            <div className="detection-label">GÖRÜNTÜ EMALI</div>
+          </div>
+          <div className="workflow-data-chip"><ScanEye size={14} /> Görüntü təhlili <b>Aktivdir</b></div>
+        </div>
+        <div className={"workflow-layer events-layer " + (active === 2 ? "is-active" : "")}>
+          <div className="event-console">
+            <div className="event-console-head"><span>HADİSƏ MƏRKƏZİ</span><span className="event-console-count">NÜMUNƏ</span></div>
+            <div className="event-console-row"><span className="event-icon event-orange"><ShieldCheck size={15} /></span><span><b>Təhlükəsizlik siqnalı</b><small>Zona üzrə qayda yoxlanılır</small></span><em>YOXLAMA</em></div>
+            <div className="event-console-row"><span className="event-icon event-purple"><Eye size={15} /></span><span><b>Hərəkət aşkarlanması</b><small>Kamera 02 · Satış zalı</small></span><em>QEYD</em></div>
+            <div className="event-console-row"><span className="event-icon event-green"><Check size={15} /></span><span><b>Hadisə qeydə alındı</b><small>Tarixçəyə əlavə edildi</small></span><em className="event-ok">HAZIR</em></div>
+            <div className="event-console-foot"><span className="status-dot" /> Qaydalar üzrə emal davam edir</div>
+          </div>
+        </div>
+        <div className={"workflow-layer insight-layer " + (active === 3 ? "is-active" : "")}>
+          <div className="insight-dashboard">
+            <div className="insight-dash-head"><b>BirVision <small>INSIGHTS</small></b><span><i /> CANLI PANEL</span></div>
+            <img src="/dashboards/restaurant-intelligence.jpg" alt="BirVision analitika paneli" loading="lazy" />
+            <div className="insight-dash-foot"><span>GÖSTƏRİCİLƏR</span><span>HESABAT / 01</span></div>
+          </div>
+          <div className="workflow-data-chip"><ChartNoAxesCombined size={14} /> Analitika paneli <b>Hazırdır</b></div>
+        </div>
+      </div>
+      <div className="workflow-visual-foot">
+        <span>GÖRÜNTÜDƏN QƏRARA</span>
+        <div className="workflow-progress"><i style={{ height: ((active + 1) * 25) + "%" }} /></div>
+        <span>0{active + 1} / 04</span>
+      </div>
+    </div>
+  );
+}
+
+export default function Home() {
+  const rootRef = useRef<HTMLElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeStep, setActiveStep] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    let gsapInstance: any;
+    let scrollTriggerInstance: any;
+    let lenisInstance: any;
+    let tickerCallback: ((time: number) => void) | null = null;
+    let context: any;
+
+    const initAnimations = async () => {
+      const [gsapModule, triggerModule, lenisModule] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+        import("lenis"),
+      ]);
+      if (cancelled) return;
+
+      const gsap = gsapModule.gsap;
+      const ScrollTrigger = triggerModule.ScrollTrigger;
+      const Lenis = lenisModule.default;
+      gsapInstance = gsap;
+      scrollTriggerInstance = ScrollTrigger;
+      gsap.registerPlugin(ScrollTrigger);
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion) {
+        lenisInstance = new Lenis({
+          autoRaf: false,
+          smoothWheel: true,
+          syncTouch: false,
+          duration: 1.05,
+          anchors: true,
+        });
+        lenisInstance.on("scroll", ScrollTrigger.update);
+        tickerCallback = (time: number) => lenisInstance?.raf(time * 1000);
+        gsap.ticker.add(tickerCallback);
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      context = gsap.context(() => {
+        if (!reduceMotion) {
+          const hero = gsap.timeline({ defaults: { ease: "power3.out" } });
+          hero
+            .from(".hero-eyebrow", { y: 24, autoAlpha: 0, duration: 0.7 })
+            .from(".hero-title-line", { yPercent: 115, autoAlpha: 0, stagger: 0.13, duration: 0.9 }, "-=0.35")
+            .from(".hero-description, .hero-actions, .hero-trust", { y: 22, autoAlpha: 0, stagger: 0.12, duration: 0.75 }, "-=0.45")
+            .from(".hero-product", { y: 65, rotateY: -9, rotateX: 5, scale: 0.91, autoAlpha: 0, duration: 1.1 }, "-=0.8");
+
+          gsap.to(".hero-product-image", {
+            yPercent: -7,
+            scale: 1.06,
+            ease: "none",
+            scrollTrigger: { trigger: ".hero-section", start: "top top", end: "bottom top", scrub: 0.8 },
+          });
+
+          gsap.to(".hero-orbit", {
+            rotate: 360,
+            duration: 50,
+            ease: "none",
+            repeat: -1,
+          });
+
+          gsap.utils.toArray<HTMLElement>(".gsap-reveal").forEach((element) => {
+            gsap.fromTo(element,
+              { y: 42, autoAlpha: 0 },
+              {
+                y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out",
+                scrollTrigger: { trigger: element, start: "top 88%", toggleActions: "play none none reverse" },
+              }
+            );
+          });
+
+          gsap.utils.toArray<HTMLElement>(".feature-card").forEach((element, index) => {
+            gsap.fromTo(element,
+              { y: 48, rotateX: 5, autoAlpha: 0 },
+              {
+                y: 0, rotateX: 0, autoAlpha: 1, duration: 0.8, delay: index * 0.06, ease: "power3.out",
+                scrollTrigger: { trigger: element, start: "top 88%", toggleActions: "play none none reverse" },
+              }
+            );
+          });
+
+          gsap.utils.toArray<HTMLElement>(".workflow-step").forEach((element, index) => {
+            ScrollTrigger.create({
+              trigger: element,
+              start: "top 58%",
+              end: "bottom 58%",
+              onEnter: () => setActiveStep(index),
+              onEnterBack: () => setActiveStep(index),
+            });
+          });
+
+          gsap.fromTo(".workflow-visual",
+            { y: 55, autoAlpha: 0, scale: 0.97 },
+            {
+              y: 0, autoAlpha: 1, scale: 1, ease: "power3.out",
+              scrollTrigger: { trigger: ".workflow-section", start: "top 78%", end: "top 35%", scrub: 0.8 },
+            }
+          );
+
+          gsap.to(".workflow-visual", {
+            yPercent: -5,
+            ease: "none",
+            scrollTrigger: { trigger: ".workflow-section", start: "top top", end: "bottom bottom", scrub: 1 },
+          });
+
+          gsap.utils.toArray<HTMLElement>(".showcase-panel").forEach((panel) => {
+            const image = panel.querySelector(".showcase-image");
+            if (image) {
+              gsap.fromTo(image,
+                { clipPath: "inset(12% 8% 12% 8% round 4px)", scale: 1.08 },
+                {
+                  clipPath: "inset(0% 0% 0% 0% round 2px)", scale: 1,
+                  scrollTrigger: { trigger: panel, start: "top 82%", end: "top 28%", scrub: 0.8 },
+                }
+              );
+            }
+          });
+
+          gsap.to(".manifesto-orb", {
+            yPercent: 25,
+            xPercent: -8,
+            ease: "none",
+            scrollTrigger: { trigger: ".manifesto-section", start: "top bottom", end: "bottom top", scrub: 1 },
+          });
+
+          gsap.utils.toArray<HTMLElement>(".industry-card").forEach((card, index) => {
+            gsap.fromTo(card,
+              { y: 38, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.75, delay: index * 0.07, ease: "power3.out",
+                scrollTrigger: { trigger: card, start: "top 90%", toggleActions: "play none none reverse" } }
+            );
+          });
+
+          gsap.from(".contact-heading-line", {
+            yPercent: 110, autoAlpha: 0, stagger: 0.12, duration: 0.9, ease: "power3.out",
+            scrollTrigger: { trigger: ".contact-section", start: "top 72%", toggleActions: "play none none reverse" },
+          });
+        }
+
+        const showcaseStage = rootRef.current?.querySelector(".showcase-stage");
+        const showcaseTrack = rootRef.current?.querySelector(".showcase-track");
+        const panels = gsap.utils.toArray<HTMLElement>(".showcase-panel", showcaseTrack as Element);
+
+        if (showcaseStage && showcaseTrack && panels.length) {
+          const media = gsap.matchMedia();
+          media.add("(min-width: 901px)", () => {
+            if (reduceMotion) return;
+            const distance = () => Math.max(0, (showcaseTrack as HTMLElement).scrollWidth - window.innerWidth);
+            gsap.to(showcaseTrack, {
+              x: () => -distance(),
+              ease: "none",
+              scrollTrigger: {
+                trigger: showcaseStage,
+                start: "top top",
+                end: () => "+=" + distance(),
+                pin: showcaseStage,
+                scrub: 1.05,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+              },
+            });
+          });
+          media.add("(max-width: 900px)", () => {
+            panels.forEach((panel) => {
+              gsap.fromTo(panel,
+                { y: 38, autoAlpha: 0 },
+                { y: 0, autoAlpha: 1, duration: 0.85, ease: "power3.out",
+                  scrollTrigger: { trigger: panel, start: "top 88%", toggleActions: "play none none reverse" } }
+              );
+              const image = panel.querySelector(".showcase-image img");
+              if (image && !reduceMotion) {
+                gsap.fromTo(image, { yPercent: 5, scale: 1.06 }, {
+                  yPercent: -3, scale: 1, ease: "none",
+                  scrollTrigger: { trigger: panel, start: "top bottom", end: "bottom top", scrub: 0.7 },
+                });
+              }
+            });
+          });
+
+          return () => media.revert();
+        }
+      }, rootRef.current || document.body);
+
+      ScrollTrigger.refresh();
+      const refreshAfterLoad = () => ScrollTrigger.refresh();
+      window.addEventListener("load", refreshAfterLoad);
+      return () => window.removeEventListener("load", refreshAfterLoad);
+    };
+
+    let removeLoadListener: (() => void) | undefined;
+    initAnimations().then((cleanup) => { removeLoadListener = cleanup || undefined; }).catch((error) => {
+      console.error("BirVision animation setup failed:", error);
+    });
+
+    return () => {
+      cancelled = true;
+      removeLoadListener?.();
+      context?.revert();
+      if (tickerCallback && gsapInstance) gsapInstance.ticker.remove(tickerCallback);
+      lenisInstance?.destroy();
+      scrollTriggerInstance?.refresh();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!activeStep) return;
+    let gsap: any;
+    let cancelled = false;
+    import("gsap").then((module) => {
+      if (cancelled) return;
+      gsap = module.gsap;
+      const activeLayer = document.querySelector(".workflow-layer.is-active");
+      if (activeLayer) {
+        gsap.fromTo(activeLayer, { autoAlpha: 0, y: 16, scale: 0.975 }, {
+          autoAlpha: 1, y: 0, scale: 1, duration: 0.48, ease: "power3.out", overwrite: true,
+        });
+      }
+    });
+    return () => { cancelled = true; };
+  }, [activeStep]);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <main id="top" ref={rootRef}>
+      <div className="scroll-progress"><i /></div>
+      <header className="site-header">
+        <div className="nav-wrap">
+          <Logo />
+          <nav className={menuOpen ? "nav-links is-open" : "nav-links"}>
+            <a href="#platform" onClick={closeMenu}>Platforma</a>
+            <a href="#solutions" onClick={closeMenu}>Həllər</a>
+            <a href="#industries" onClick={closeMenu}>Sahələr</a>
+            <a href="#about" onClick={closeMenu}>İş prinsipi</a>
+            <a className="nav-cta" href="#contact" onClick={closeMenu}>Təqdimat istəyin <ArrowUpRight size={15} /></a>
+          </nav>
+          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menyunu aç">{menuOpen ? <X /> : <Menu />}</button>
+        </div>
+      </header>
+
+      <section className="hero-section">
+        <div className="hero-copy-wrap">
+          <div className="hero-eyebrow"><i /> KAMERA ƏSASLI BİZNES ANALİTİKASI <span /></div>
+          <h1 className="hero-title">
+            <span className="hero-title-line">Kameralarınız</span>
+            <span className="hero-title-line">daha çox <em>görsün.</em></span>
+            <span className="hero-title-line">Siz daha yaxşı</span>
+            <span className="hero-title-line"><em>qərar verin.</em></span>
+          </h1>
+          <p className="hero-description">BirVision mövcud kamera görüntülərini biznes analitikasına çevirir. Müştəri axınını anlayın, riskləri vaxtında görün və bütün məkanlarınızı vahid platformadan idarə edin.</p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#workflow">Necə işlədiyini görün <ArrowDownRight size={17} /></a>
+            <a className="button-quiet" href="#contact">Təqdimat istəyin <ArrowUpRight size={16} /></a>
+          </div>
+          <div className="hero-trust"><span><i /> Mövcud kameralarla inteqrasiya</span><span>01 / GÖRÜNTÜ ANALİTİKASI</span></div>
+        </div>
+        <div className="hero-product">
+          <div className="hero-product-top">
+            <span><i className="brand-mini" /> BIRVISION <small>ANALİTİKA PLATFORMASI</small></span>
+            <span className="hero-live"><i /> NÜMUNƏ PANEL</span>
+          </div>
+          <div className="hero-product-window">
+            <div className="hero-product-toolbar"><span>RESTAURANT INTELLIGENCE</span><span>ÜMUMİ BAXIŞ <ChevronRight size={11} /></span></div>
+            <img className="hero-product-image" src="/dashboards/restaurant-intelligence.jpg" alt="BirVision restoran analitikası dashboard nümunəsi" fetchPriority="high" />
+          </div>
+          <div className="hero-product-foot">
+            <div><span className="hero-mini-label">ZİYARƏTÇİ AXINI</span><b>1,248 <small>nümunə göstərici</small></b></div>
+            <div><span className="hero-mini-label">MASA DOLULUĞU</span><b>78.4%</b></div>
+            <div><span className="hero-mini-label">XİDMƏT MÜDDƏTİ</span><b>4.2 dəq</b></div>
+          </div>
+          <span className="hero-product-index">BIRVISION / INSIGHTS / 001</span>
+          <div className="hero-orbit" />
+        </div>
+        <div className="hero-scroll-cue"><span>DAHA ƏTRAFLI KƏŞF EDİN</span><ArrowDown size={15} /></div>
+      </section>
+
+      <section className="intro-section section-pad" id="platform">
+        <div className="section-kicker"><span>01 / PLATFORMANIN FƏRQİ</span><span>GÖRÜNTÜDƏN MƏLUMATA</span></div>
+        <div className="intro-grid">
+          <div className="intro-statement gsap-reveal"><h2>Sadəcə kamera qeydi deyil.<br /><em>Biznes üçün anlayış.</em></h2></div>
+          <div className="intro-explainer gsap-reveal">
+            <span className="micro-label">BIRVISION NƏ EDİR?</span>
+            <h3>Gündəlik əməliyyatlarda gözdən qaçan məqamları üzə çıxarır.</h3>
+            <p>Ənənəvi müşahidə sistemləri görüntünü saxlayır. BirVision isə görüntüdə baş verənləri təhlil edərək ziyarətçi, məkan, davranış və təhlükəsizlik barədə ölçülə bilən məlumat yaradır.</p>
+            <a href="#workflow" className="text-link">İŞ PRİNSİPİNƏ BAXIN <ArrowRight size={15} /></a>
+          </div>
+        </div>
+        <div className="intro-marquee" aria-label="BirVision imkanları">
+          <div><span>MÜŞTƏRİ AXINI</span><i>✳</i><span>DAVRANIŞ ANALİTİKASI</span><i>✳</i><span>HADİSƏ AŞKARLANMASI</span><i>✳</i><span>FİLİAL HESABATLARI</span><i>✳</i></div>
+          <div aria-hidden="true"><span>MÜŞTƏRİ AXINI</span><i>✳</i><span>DAVRANIŞ ANALİTİKASI</span><i>✳</i><span>HADİSƏ AŞKARLANMASI</span><i>✳</i><span>FİLİAL HESABATLARI</span><i>✳</i></div>
+        </div>
+      </section>
+
+      <section className="workflow-section section-pad" id="workflow">
+        <div className="section-kicker"><span>02 / NECƏ İŞLƏYİR?</span><span>KAMERADAN QƏRARA</span></div>
+        <div className="workflow-heading gsap-reveal">
+          <h2>Bir sistem.<br /><em>Dörd aydın mərhələ.</em></h2>
+          <p>BirVision-un iş prinsipi: görüntü mənbəyindən başlayaraq analitik nəticəyə qədər bütün axını izləyin.</p>
+        </div>
+        <div className="workflow-layout">
+          <div className="workflow-visual-column">
+            <WorkflowVisual active={activeStep} />
+            <div className="workflow-visual-caption"><span>CANLI İŞ AXINI</span><span>SCROLL İLƏ MƏRHƏLƏLƏRİ DƏYİŞİN</span></div>
+          </div>
+          <div className="workflow-steps">
+            {processSteps.map((step, index) => (
+              <button
+                type="button"
+                className={"workflow-step " + (activeStep === index ? "is-current" : "")}
+                key={step.number}
+                onClick={() => setActiveStep(index)}
+              >
+                <span className="workflow-step-number">{step.number}</span>
+                <span className="workflow-step-content">
+                  <small>{step.eyebrow}</small>
+                  <b>{step.title}</b>
+                  <span>{step.copy}</span>
+                  <i>{step.points.map((point) => <em key={point}><Check size={12} /> {point}</em>)}</i>
+                </span>
+                <ChevronRight className="workflow-step-arrow" size={17} />
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="showcase-section" id="insights">
+        <div className="showcase-intro section-pad">
+          <div className="section-kicker"><span>03 / REAL MƏHSUL GÖRÜNÜŞÜ</span><span>BİRVISION INSIGHTS</span></div>
+          <div className="showcase-intro-grid">
+            <h2>Bir platforma.<br /><em>Çox istiqamətli analitika.</em></h2>
+            <p>Fərqli sahələr üçün hazırlanmış real dashboard nümunələri. Hər panel öz əməliyyat mühitinin vacib göstəricilərini göstərir.</p>
+          </div>
+        </div>
+        <div className="showcase-stage">
+          <div className="showcase-track">
+            {dashboards.map((item) => (
+              <article className="showcase-panel" key={item.id}>
+                <div className="showcase-panel-copy">
+                  <span className="showcase-number">{item.id} / 03</span>
+                  <small>{item.eyebrow}</small>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <div className="showcase-points">{item.details.map((detail) => <span key={detail}><Check size={13} /> {detail}</span>)}</div>
+                  <a href="#contact" className="text-link">BU SAHƏ ÜZRƏ MƏLUMAT <ArrowUpRight size={15} /></a>
+                </div>
+                <div className="showcase-image">
+                  <div className="showcase-image-bar"><span><i /> BIRVISION / {item.eyebrow}</span><span>NÜMUNƏ DASHBOARD</span></div>
+                  <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+                  <div className="showcase-image-foot"><span>{item.title}</span><span>{item.id} — 03</span></div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="showcase-progress"><span>SAHƏLƏR ARASINDA KEÇİD</span><i><b /></i><span>01 — 03</span></div>
+        </div>
+        <div className="showcase-mobile-note"><ArrowRight size={14} /> Dashboard-ları sürüşdürərək və ya aşağı enərək kəşf edin</div>
+      </section>
+
+      <section className="services-section section-pad" id="solutions">
+        <div className="section-kicker"><span>04 / PLATFORMANIN İMKANLARI</span><span>BİZNESİNİZƏ UYĞUN ANALİTİKA</span></div>
+        <div className="services-heading gsap-reveal"><h2>Vacib olanı<br /><em>görünən edin.</em></h2><p>BirVision görüntü analitikasını gündəlik idarəetmədə istifadə oluna bilən konkret imkanlara çevirir.</p></div>
+        <div className="services-list">
+          {services.map((service, index) => {
+            const Icon = service.icon;
+            return <article className="service-item" key={service.title}>
+              <span className="service-index">0{index + 1}</span>
+              <span className="service-symbol"><Icon size={21} strokeWidth={1.6} /></span>
+              <h3>{service.title}</h3>
+              <p>{service.desc}</p>
+              <ArrowUpRight className="service-open" size={18} />
+            </article>;
+          })}
+        </div>
+      </section>
+
+      <section className="manifesto-section">
+        <div className="manifesto-orb manifesto-orb-one" /><div className="manifesto-orb manifesto-orb-two" />
+        <div className="manifesto-inner gsap-reveal">
+          <span className="micro-label">BİRVISION YANAŞMASI / 05</span>
+          <h2>Görüntünü izləməkdən<br /><em>onu anlamağa keçin.</em></h2>
+          <p>Çünki daha yaxşı qərarlar, əvvəlcə daha aydın mənzərə ilə başlayır.</p>
+          <a href="#contact" className="manifesto-link">BİZİMLƏ MÜZAKİRƏ EDİN <ArrowUpRight size={16} /></a>
+        </div>
+      </section>
+
+      <section className="industries-section section-pad" id="industries">
+        <div className="section-kicker"><span>06 / İSTİFADƏ SAHƏLƏRİ</span><span>FƏRQLİ MÜHİTLƏR, VAHİD PLATFORMА</span></div>
+        <div className="industries-heading gsap-reveal"><h2>Harada fəaliyyət<br /><em>göstərirsiniz?</em></h2><p>Analitika yanaşması məkanın ehtiyacına uyğunlaşır. Platformanın tətbiq oluna bildiyi əsas sahələr.</p></div>
+        <div className="industries-grid">
+          {industries.map((industry, index) => {
+            const Icon = industry.icon;
+            return <article className="industry-card" key={industry.title}>
+              <div className="industry-card-top"><span>0{index + 1}</span><Icon size={22} /></div>
+              <h3>{industry.title}</h3>
+              <p>{industry.copy}</p>
+              <a href="#contact" aria-label={industry.title + " haqqında danışaq"}><ArrowUpRight size={17} /></a>
+            </article>;
+          })}
+        </div>
+      </section>
+
+      <section className="recognition-section section-pad">
+        <div className="section-kicker"><span>07 / TANINMA</span><span>İNNOVASİYA VƏ TƏTBİQ</span></div>
+        <div className="recognition-layout gsap-reveal">
+          <h2>Real problemlər.<br /><em>Real tətbiqlər.</em></h2>
+          <div className="recognition-items">
+            <div><span>01</span><b>ABB Innovation</b><small>1-Cİ YER</small><ArrowUpRight size={16} /></div>
+            <div><span>02</span><b>Veysəloğlu SID</b><small>2-Cİ YER</small><ArrowUpRight size={16} /></div>
+            <div><span>03</span><b>SOCAR WIN</b><small>OPEN INNOVATION PROGRAM</small><ArrowUpRight size={16} /></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-section" id="contact">
+        <div className="contact-topline"><span>08 / NÖVBƏTİ ADDIM</span><span>BAKI · AZƏRBAYCAN</span></div>
+        <div className="contact-main">
+          <span className="micro-label">BİRVISION İLƏ TANİŞ OLUN</span>
+          <h2><span className="contact-heading-line">Biznesinizi</span><span className="contact-heading-line"><em>daha aydın görün.</em></span></h2>
+          <p>Məkanınız, kameralarınız və ehtiyac duyduğunuz analitika barədə danışaq. BirVision-un əməliyyatlarınıza necə uyğunlaşa biləcəyini birlikdə nəzərdən keçirək.</p>
+          <a href="mailto:hello@birvision.co?subject=BirVision%20-%20T%C9%99qdimat%20sor%C4%9Fusu" className="contact-button">Təqdimat istəyin <ArrowUpRight size={18} /></a>
+        </div>
+        <div className="contact-bottom"><Logo /><a href="mailto:hello@birvision.co">HELLO@BIRVISION.CO <ArrowUpRight size={14} /></a><span>© 2026 BIRVISION. BÜTÜN HÜQUQLAR QORUNUR.</span></div>
+      </section>
+      <footer className="site-footer"><span>GÖRÜNTÜDƏN ANLAYIŞA.</span><a href="#top">SƏHİFƏNİN ƏVVƏLİNƏ ↑</a></footer>
+    </main>
+  );
+}
