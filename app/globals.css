@@ -92,7 +92,7 @@ main{overflow:clip}
 
 /* How the system works — sticky product walkthrough */
 .workflow-section{background:#EEEAF1}
-.workflow-heading{display:flex;align-items:end;justify-content:space-between;gap:8%;margin:clamp(43px,6vw,78px) 0 55px}
+.workflow-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:8%;margin:clamp(43px,6vw,78px) 0 55px}
 .workflow-heading h2,.showcase-intro-grid h2,.services-heading h2,.industries-heading h2,.recognition-layout h2{font:700 clamp(43px,6vw,78px)/1.04 var(--display);letter-spacing:-.08em;margin:0}
 .workflow-heading>p{max-width:340px;margin-bottom:7px}
 .workflow-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(35px,6vw,85px);align-items:start}
@@ -185,7 +185,7 @@ main{overflow:clip}
 .showcase-section{background:#19131f;color:#fff;overflow:hidden}
 .showcase-intro{padding-bottom:clamp(45px,6vw,75px)}
 .showcase-intro .section-kicker{color:#a99db1}
-.showcase-intro-grid{display:flex;justify-content:space-between;align-items:end;gap:8%;margin-top:44px}
+.showcase-intro-grid{display:flex;justify-content:space-between;align-items:flex-end;gap:8%;margin-top:44px}
 .showcase-intro-grid h2{font-size:clamp(43px,6vw,78px)}
 .showcase-intro-grid h2 em{color:#b78af0}
 .showcase-intro-grid>p{max-width:340px;color:#b9afc1;margin-bottom:8px}
@@ -215,7 +215,7 @@ main{overflow:clip}
 
 /* Solutions */
 .services-section{background:var(--paper)}
-.services-heading,.industries-heading{display:flex;align-items:end;justify-content:space-between;gap:8%;margin:45px 0 60px}
+.services-heading,.industries-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:8%;margin:45px 0 60px}
 .services-heading>p,.industries-heading>p{max-width:350px;margin-bottom:7px}
 .services-list{border-top:1px solid #ded8e2}
 .service-item{display:grid;grid-template-columns:55px 42px minmax(210px,.85fr) minmax(180px,1fr) 25px;gap:18px;align-items:center;padding:21px 7px;border-bottom:1px solid #ded8e2;transition:background .3s,padding .3s}
@@ -250,7 +250,7 @@ main{overflow:clip}
 .industry-card>a{display:grid;place-items:center;width:31px;height:31px;margin-top:auto;border:1px solid #dfd4e9;border-radius:50%;color:var(--purple);transition:background .25s,color .25s}
 .industry-card:hover>a{background:var(--purple);color:#fff}
 .recognition-section{background:var(--paper)}
-.recognition-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:end;margin-top:50px}
+.recognition-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:flex-end;margin-top:50px}
 .recognition-layout h2{font-size:clamp(44px,5.7vw,73px)}
 .recognition-items{border-top:1px solid #dfd9e3}
 .recognition-items>div{display:grid;grid-template-columns:35px 1fr auto 20px;align-items:center;gap:12px;padding:21px 5px;border-bottom:1px solid #dfd9e3;transition:padding .25s,background .25s}
