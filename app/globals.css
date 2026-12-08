@@ -606,3 +606,27 @@ body{background:var(--paper);color:#19151d}
 @media(prefers-reduced-motion:reduce){
  .hero-float-tag,.icon-3d-shell{transition:none!important}
 }
+
+
+/* Neutralize the unwanted purple-tinted backdrop; keep brand hues only as accents. */
+:root{--paper:#FAFAF9;--paper-2:#F1F1EF;--ink:#171717;--ink-2:#222222;--muted:#777777;--line:#E3E3E1}
+body,.intro-section,.services-section{background:#FAFAF9!important;color:#171717}
+.site-header{background:rgba(250,250,249,.92)!important}
+.hero-section,.showcase-section,.showcase-stage,.contact-section{background:#111111!important}
+.hero-section:before,.contact-section:before{display:none!important}
+.hero-section:after{border-color:rgba(255,255,255,.045)!important;box-shadow:0 0 0 55px rgba(255,255,255,.012),0 0 0 110px rgba(255,255,255,.008)!important}
+.hero-product{background:rgba(255,255,255,.035)!important;border-color:rgba(255,255,255,.15)!important;box-shadow:0 30px 90px rgba(0,0,0,.24)!important}
+.hero-product:before{display:none!important}
+.workflow-section,.industries-section{background:#F2F2F0!important}
+.workflow-visual,.showcase-panel{background:#171717!important;border-color:rgba(255,255,255,.12)!important}
+.workflow-visual:after{display:none!important}
+.services-heading,.industries-heading,.recognition-layout{background:transparent!important}
+.manifesto-orb{background:#E6E6E3!important}
+.industries-grid{background:#DCDCD9!important;border-color:#DCDCD9!important}
+.industry-card,.service-item{background:#FAFAF9!important}
+.service-item:hover,.industry-card:hover{background:#F0F0EE!important}
+.intro-marquee{background:#F0F0EE!important;border-color:#DCDCD9!important}
+.intro-marquee,.section-kicker{color:#777!important}
+.hero-title em{color:var(--orange)!important}
+.intro-statement em,.workflow-heading em,.showcase-intro-grid h2 em,.services-heading h2 em,.industries-heading h2 em,.recognition-layout h2 em{color:var(--purple)!important}
+@media(max-width:600px){.hero-section{background:#111!important}}
