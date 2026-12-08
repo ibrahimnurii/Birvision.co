@@ -172,6 +172,7 @@ export default function Home() {
     let cancelled = false;
     let gsapInstance: any;
     let scrollTriggerInstance: any;
+    let matchMediaInstance: any;
     let lenisInstance: any;
     let tickerCallback: ((time: number) => void) | null = null;
     let context: any;
@@ -309,11 +310,11 @@ export default function Home() {
 
         const showcaseStage = rootRef.current?.querySelector(".showcase-stage");
         const showcaseTrack = rootRef.current?.querySelector(".showcase-track");
-        const panels = gsap.utils.toArray<HTMLElement>(".showcase-panel", showcaseTrack as Element);
+        const panels = showcaseTrack ? gsap.utils.toArray<HTMLElement>(".showcase-panel", showcaseTrack) : [];
 
         if (showcaseStage && showcaseTrack && panels.length) {
-          const media = gsap.matchMedia();
-          media.add("(min-width: 901px)", () => {
+          matchMediaInstance = gsap.matchMedia();
+          matchMediaInstance.add("(min-width: 901px)", () => {
             if (reduceMotion) return;
             const distance = () => Math.max(0, (showcaseTrack as HTMLElement).scrollWidth - window.innerWidth);
             gsap.to(showcaseTrack, {
@@ -330,7 +331,7 @@ export default function Home() {
               },
             });
           });
-          media.add("(max-width: 900px)", () => {
+          matchMediaInstance.add("(max-width: 900px)", () => {
             panels.forEach((panel) => {
               gsap.fromTo(panel,
                 { y: 38, autoAlpha: 0 },
@@ -347,7 +348,6 @@ export default function Home() {
             });
           });
 
-          return () => media.revert();
         }
       }, rootRef.current || document.body);
 
@@ -366,6 +366,7 @@ export default function Home() {
       cancelled = true;
       removeLoadListener?.();
       context?.revert();
+      matchMediaInstance?.revert();
       if (tickerCallback && gsapInstance) gsapInstance.ticker.remove(tickerCallback);
       lenisInstance?.destroy();
       scrollTriggerInstance?.refresh();
