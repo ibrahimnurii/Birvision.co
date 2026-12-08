@@ -236,12 +236,13 @@ export default function Home() {
 
           // Pointer-driven, restrained 3D product tilt (desktop/fine pointer only).
           heroProduct = rootRef.current?.querySelector(".hero-product") as HTMLElement | null;
-          if (heroProduct && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          const productElement = heroProduct;
+          if (productElement && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
             heroPointerMove = (event: PointerEvent) => {
-              const bounds = heroProduct.getBoundingClientRect();
+              const bounds = productElement.getBoundingClientRect();
               const px = (event.clientX - bounds.left) / bounds.width - 0.5;
               const py = (event.clientY - bounds.top) / bounds.height - 0.5;
-              gsap.to(heroProduct, {
+              gsap.to(productElement, {
                 rotateY: px * 5.5,
                 rotateX: py * -4.5,
                 duration: 0.45,
@@ -250,11 +251,11 @@ export default function Home() {
                 overwrite: "auto",
               });
             };
-            heroPointerLeave = () => gsap.to(heroProduct, {
+            heroPointerLeave = () => gsap.to(productElement, {
               rotateX: 0, rotateY: 0, duration: 0.75, ease: "elastic.out(1, 0.65)", overwrite: "auto",
             });
-            heroProduct.addEventListener("pointermove", heroPointerMove);
-            heroProduct.addEventListener("pointerleave", heroPointerLeave);
+            productElement.addEventListener("pointermove", heroPointerMove);
+            productElement.addEventListener("pointerleave", heroPointerLeave);
           }
 
           gsap.utils.toArray<HTMLElement>(".gsap-reveal").forEach((element) => {
