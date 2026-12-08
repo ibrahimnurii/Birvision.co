@@ -1,5 +1,6 @@
 "use client";
 
+import "lenis/dist/lenis.css";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Activity,
@@ -268,10 +269,16 @@ export default function Home() {
             }
           );
 
-          gsap.to(".workflow-visual", {
-            yPercent: -5,
+          gsap.to(".workflow-visual-body", {
+            yPercent: -4,
             ease: "none",
             scrollTrigger: { trigger: ".workflow-section", start: "top top", end: "bottom bottom", scrub: 1 },
+          });
+          ScrollTrigger.create({
+            trigger: rootRef.current,
+            start: "top top",
+            end: "bottom bottom",
+            onUpdate: (self) => gsap.set(".scroll-progress i", { scaleX: self.progress }),
           });
 
           gsap.utils.toArray<HTMLElement>(".showcase-panel").forEach((panel) => {
