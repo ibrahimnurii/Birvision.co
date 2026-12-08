@@ -194,6 +194,9 @@ export default function Home() {
       gsap.registerPlugin(ScrollTrigger);
 
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let heroProduct: HTMLElement | null = null;
+      let heroPointerMove: ((event: PointerEvent) => void) | undefined;
+      let heroPointerLeave: (() => void) | undefined;
       if (!reduceMotion) {
         lenisInstance = new Lenis({
           autoRaf: false,
@@ -232,9 +235,7 @@ export default function Home() {
           });
 
           // Pointer-driven, restrained 3D product tilt (desktop/fine pointer only).
-          const heroProduct = rootRef.current?.querySelector(".hero-product") as HTMLElement | null;
-          let heroPointerMove: ((event: PointerEvent) => void) | undefined;
-          let heroPointerLeave: (() => void) | undefined;
+          heroProduct = rootRef.current?.querySelector(".hero-product") as HTMLElement | null;
           if (heroProduct && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
             heroPointerMove = (event: PointerEvent) => {
               const bounds = heroProduct.getBoundingClientRect();
@@ -386,7 +387,6 @@ export default function Home() {
       ScrollTrigger.refresh();
       const refreshAfterLoad = () => ScrollTrigger.refresh();
       window.addEventListener("load", refreshAfterLoad);
-      const heroProduct = rootRef.current?.querySelector(".hero-product") as HTMLElement | null;
       const removeHeroPointer = () => {
         if (heroProduct) {
           heroProduct.removeEventListener("pointermove", heroPointerMove as EventListener);
